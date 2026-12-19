@@ -222,8 +222,8 @@ def verified_publisher():
     """Yield the pinned Linux CI binary and an isolated, temporary auth environment."""
     require(platform.system() == "Linux" and platform.machine().lower() in ("amd64", "x86_64"),
             "publisher validation requires Linux amd64")
-    url = "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz"
-    checksum = "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc"
+    url = "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz"
+    checksum = "19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821"
     with tempfile.TemporaryDirectory(prefix="publisher-download-") as download, \
             tempfile.TemporaryDirectory(prefix="publisher-extracted-") as extracted, \
             tempfile.TemporaryDirectory(prefix="publisher-home-") as home:

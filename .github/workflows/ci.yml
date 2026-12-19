@@ -22,7 +22,7 @@ jobs:
         run: |
           python3 -I "$GITHUB_WORKSPACE/tests/package_mcpb_test.py"
           python3 -I "$GITHUB_WORKSPACE/tests/release_manifest_test.py"
-      - name: Validate metadata-only template with checksum-pinned publisher v1.8.1
+      - name: Validate metadata-only template with checksum-pinned publisher v1.8.41
         run: python3 -I "$GITHUB_WORKSPACE/scripts/release_manifest.py" publisher-validate
 
   site:
@@ -99,7 +99,9 @@ jobs:
         run: python3 -I "$GITHUB_WORKSPACE/tests/benchmark_harness_test.py"
       - uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.15
+          # Build with the patched Go toolchain from go.mod.
+          install-mode: goinstall
+          version: v2.15.0
       - name: Test with race detector
         run: go test -race ./...
       - name: Build

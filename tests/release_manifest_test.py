@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("release_manifest", ROOT / "scripts" / "release_manifest.py")
 release = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(release)
+PUBLISHER_CHECKSUM = "19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821"
 
 
 class ReleaseTests(unittest.TestCase):
@@ -519,7 +520,7 @@ class ReleaseTests(unittest.TestCase):
 
         def digest(path):
             if path.name == 'publisher.tar.gz':
-                return 'a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc'
+                return PUBLISHER_CHECKSUM
             return actual_digest(path)
 
         def execute(args, **kwargs):
@@ -729,7 +730,7 @@ class ReleaseTests(unittest.TestCase):
     @mock.patch.object(release.subprocess, "run")
     @mock.patch.object(release, "digest")
     def test_publisher_pinned_checksum_and_isolated_validation(self, digest, run, _system, _machine):
-        digest.return_value = "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc"
+        digest.return_value = PUBLISHER_CHECKSUM
         calls = []
 
         def execute(args, **kwargs):
@@ -748,14 +749,14 @@ class ReleaseTests(unittest.TestCase):
                     self.assertEqual(list(Path(env[variable]).iterdir()), [])
         run.side_effect = execute
         release.publisher_validate(ROOT / "packaging/registry/server.template.json")
-        self.assertIn("/v1.8.1/", calls[0][0][-1])
+        self.assertIn("/v1.8.41/", calls[0][0][-1])
         self.assertEqual(calls[1][0][1:], ["--help"])
         self.assertEqual(calls[2][0][1:], ["validate", str(ROOT / "packaging/registry/server.template.json")])
         digest.return_value = "wrong"
         with self.assertRaisesRegex(ValueError, "checksum mismatch"):
             release.publisher_validate(ROOT / "packaging/registry/server.template.json")
         self.assertEqual(len(calls), 4)
-        digest.return_value = "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc"
+        digest.return_value = PUBLISHER_CHECKSUM
 
         def remote_failure(args, **kwargs):
             execute(args, **kwargs)

@@ -256,7 +256,7 @@ jobs:
           done
           python3 -I "$GITHUB_WORKSPACE/scripts/release_manifest.py" --tag "$RELEASE_TAG" generate --directory "$DIST"
           python3 -I "$GITHUB_WORKSPACE/scripts/release_manifest.py" --tag "$RELEASE_TAG" checksums --directory "$DIST" --kind registry --verify
-      - name: Validate final generated metadata with checksum-pinned publisher v1.8.1
+      - name: Validate final generated metadata with checksum-pinned publisher v1.8.41
         run: |
           DIST="${GITHUB_WORKSPACE:?GITHUB_WORKSPACE must be set}/dist"
           python3 -I "$GITHUB_WORKSPACE/scripts/release_manifest.py" --tag "$RELEASE_TAG" publisher-validate --input "$DIST/server.json"
